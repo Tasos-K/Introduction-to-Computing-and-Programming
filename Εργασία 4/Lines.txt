@@ -1,0 +1,76 @@
+// C-star - S T A R T   O F   C O D E
+
+function drawVLine(x, y1, y2) {
+  if (x < 0 || y1 < 0 || y2 < 0 || x > smgWidth() - 1 || y1 > smgHeight() - 1 || y2 > smgHeight() - 1) { // Έλεγχος εγκυρότητας παραμέτρων.
+    return false;
+  }
+  
+  if (y1 < y2) { // Περίπτωση y1 < y2. Ανάβω διαδοχικά κελιά προς τα δεξιά μέχρι να φτάσω από το y1 στο y2.
+    for (let i = 0; i < y2 - y1 + 1; ++i) {
+      smgOn(x, y1 + i);
+    }
+    
+    return true;
+  }
+  
+  for (let i = 0; i < y1 - y2 + 1; ++i) { // Κάθε άλλη περίπτωση, εδώ υπάγεται και η y1 = y2 που παράγει σημείο.
+    smgOn(x, y2 + i);
+  }
+  
+  return true;
+}
+
+function drawHLine(y, x1, x2) { // Ομοίως με την drawVLine στα πάντα.
+  if (y < 0 || x1 < 0 || x2 < 0 || y > smgHeight() - 1 || x1 > smgWidth() - 1 || x2 > smgWidth() - 1) {
+    return false;
+  }
+  
+  if (x1 < x2) {
+    for (let i = 0; i < x2 - x1 + 1; ++i) {
+      smgOn(x1 + i, y);
+    }
+    
+    return true;
+  }
+  
+  for (let i = 0; i < x1 - x2 + 1; ++i) {
+    smgOn(x2 + i, y);
+  }
+  
+  return true;
+}
+
+function drawALine(x, y, L, isV) {
+  if (L < 0) { // Ξεχωριστά χρειάζεται μόνο ο έλεγχος της παραμέτρου L, καθώς οι x, y ελέγχονται από τις drawVLine και drawHLine.
+    return false;
+  }
+  
+  if (!L) { // Σε περίπτωση που L = 0 (δηλαδή το L είναι ψευδές) επιστρέφω την κενή "γραμμή".
+    return true;
+  }
+  
+  --L; // Εφόσον το L μετράει συνολικό μήκος και όχι απόσταση σημείων, το αλλάζω λιγάκι για να είναι συμβατό με τις συναρτήσεις μου.
+
+  if (isV && drawVLine(x, y, y + L)) { // Εκμεταλλεύομαι ότι η δεύτερη συνθήκη του && (drawVLine) εκτελείται αν και μόνο αν η πρώτη (isV) είναι αληθής.
+    return true;
+  }
+  
+  if (!isV && drawHLine(y, x, x + L)) { // Δε χρειάζεται να επικαλεστώ την drawHLine μετά το if, γιατί εκτελείται πλήρως (σχεδιάζει γραμμή) σε αυτό το στάδιο εφόσον πρέπει.
+    return true;
+  }
+  
+  return false; // Κάθε περίπτωση που δεν ικανοποιείται παραπάνω γυρίζει σφάλμα.
+}
+
+function main() { // Δεν πείραξα τη main.
+    smGrid(25,25);
+
+    if (drawVLine(5,2,4)) {
+        smPrint("true\n");
+    } else {
+        smPrint("false\n");
+    }
+
+    return 0;
+}
+// C-star - E N D   O F   C O D E

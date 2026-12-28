@@ -1,0 +1,51 @@
+// C-star - S T A R T   O F   C O D E
+
+function countNeighbors(x, y) {
+  if (x > smgWidth() - 1 || y > smgHeight() - 1 || x < 0 || y < 0) { // Έλεγχος έγκυρων τιμών των παραμέτρων x, y.
+    return -1;
+  }
+  
+  let aliveNeighbours = 0; // Πλήθος ζωντανών κελιών, θα επιστραφεί στο τέλος.
+  
+  for (let i = -1; i < 2; ++i) {
+    if (x + i > smgWidth()) {
+      break; // Αν ξεφύγω από το πλέγμα ο βρόχος μου είναι άχρηστος, εξού και όχι continue.
+    }
+    
+    for (let j = -1; j < 2; ++j) {
+      if (y + j > smgHeight()) {
+        break; // Ομοίως.
+      }
+      
+      if (i == 0 && j == 0) {
+        continue; // Το κάθε κελί δε θεωρείται γείτονας του εαυτού του.
+      }
+      
+      if (smgTest(x + i, y + j)) {
+        ++aliveNeighbours; // Εύγε.
+      }
+    }
+  }
+  
+  return aliveNeighbours;
+}
+
+function main() {
+    //// ENDEIKTIKOS KWDIKAS - XRHSIMOPOIEISTE KATA BOYLISH
+    smGrid(20,12); // Επέλεξα να μην τον αλλάξω.
+    smgOn(5, 7);
+    smgOn(5, 8);
+    smgOn(3, 8);
+    smgOn(5, 9);
+    smgOn(1, 1);
+
+    smPrint("%\n", countNeighbors(4, 8));
+    smPrint("%\n", countNeighbors(2, 8));
+    smPrint("%\n", countNeighbors(5, 8));
+    smPrint("%\n", countNeighbors(0, 0));
+    smPrint("%\n", countNeighbors(20, 12));
+    smPrint("%\n", countNeighbors(8, 15));
+
+    return 0;
+}
+// C-star - E N D   O F   C O D E

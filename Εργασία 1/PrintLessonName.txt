@@ -1,0 +1,11 @@
+function PrintLessonName() {
+    smPrint("Eisagogi sti");
+    smPrint("n Pliroforiki & to");
+    smPrint("n Programmatismo\n");
+    return;
+}
+
+function main () {
+    PrintLessonName();
+    return 0;
+}

@@ -1,0 +1,11 @@
+function BodyMassIndex(h, w) {
+    h = h/100;
+    return w/(h*h);
+}
+
+function main () {
+    let height = 173;
+    let weight = 70;
+    smPrint("BMI for Height: %cm and Weight: %kgr is %\n", height, weight, BodyMassIndex(height, weight));
+    return 0;
+}

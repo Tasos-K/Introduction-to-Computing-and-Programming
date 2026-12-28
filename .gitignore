@@ -1,0 +1,98 @@
+# Compiled object files
+*.o
+*.obj
+*.lo
+*.slo
+
+# Executables
+*.exe
+*.out
+*.app
+*.elf
+
+# Compiled libraries
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.la
+
+# Debugging files
+*.pdb
+*.ilk
+*.idb
+*.dSYM/
+*.dmp
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Build directories
+build/
+Build/
+Debug/
+Release/
+x64/
+x86/
+cmake-build-*/
+bin/
+obj/
+out/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# CLion / JetBrains
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# Code::Blocks
+*.depend
+*.layout
+
+# Coverage and profiling files
+*.gcno
+*.gcda
+*.gcov
+*.profraw
+*.profdata
+
+# Temporary and log files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# CMake generated files
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+install_manifest.txt
+Testing/
+build.ninja
+.ninja_deps
+.ninja_log

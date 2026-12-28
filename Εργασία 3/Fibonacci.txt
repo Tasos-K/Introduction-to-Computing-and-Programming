@@ -1,0 +1,59 @@
+// C-star - S T A R T   O F   C O D E
+function fibonacciR(number) {
+    if (number < 1) { // Έλεγχος σφάλματος.
+      return -1;
+    }
+    
+    if (number < 3) { // Αρχικές 2 τιμές της ακολουθίας.
+      return 1;
+    }
+    
+    return fibonacciR(number - 1) + fibonacciR(number - 2); // Χρήση αναδρομικού ορισμού ακολουθίας Fibononacci.
+  }
+  
+  function fibonacciL(number) {
+    if (number < 1) { // Ομοίως με πριν.
+      return -1;
+    }
+    
+    if (number < 3) {
+      return 1;
+    }
+    
+    let i = 2, prohgoumeno = 1, twrino = 1;
+    
+    while (i < number) { // Χρήση βρόχου για υπολογισμό του number-οστού όρου της ακολουθίας Fibonacci.
+      twrino += prohgoumeno;
+      prohgoumeno = twrino - prohgoumeno;
+      ++i;
+    }
+    
+    return twrino;
+  }
+  
+  // Σημείωση: υπάρχει και κλειστός τύπος για την ακολουθία Fibonacci, ο οποίος όμως είναι έξω από το πλαίσιο της εργασίας.
+  
+  function main() { // Έλεγχος ενδεικτικών τιμών
+    let testNumber = 0;
+    
+    smPrint("% - Μη έγκυρος όρος (%ος) μέσω αναδρομής.\n", fibonacciR(testNumber), testNumber);
+    smPrint("% - Μη έγκυρος όρος (%ος) μέσω βρόχου.\n", fibonacciL(testNumber), testNumber);
+    
+    testNumber = 1;
+    
+    smPrint("% - %oς όρος μέσω αναδρομής.\n", fibonacciR(testNumber), testNumber);
+    smPrint("% - %oς όρος μέσω βρόχου.\n", fibonacciL(testNumber), testNumber);
+    
+    testNumber = 2;
+    
+    smPrint("% - %oς όρος μέσω αναδρομής.\n", fibonacciR(testNumber), testNumber);
+    smPrint("% - %oς όρος μέσω βρόχου.\n", fibonacciL(testNumber), testNumber);
+    
+    testNumber = 30;
+    
+    smPrint("% - Τυχαίος (%ος) όρος μέσω αναδρομής.\n", fibonacciR(testNumber), testNumber);
+    smPrint("% - Τυχαίος (%ος) όρος μέσω βρόχου.\n", fibonacciR(testNumber), testNumber);
+
+    return 0;
+  }
+  // C-star - E N D   O F   C O D E

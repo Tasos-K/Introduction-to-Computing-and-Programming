@@ -1,0 +1,17 @@
+function CalcX1(a,b,c) {
+    return ((5/4) - a)/((b + 1) * (c + 1));
+}
+function CalcX2(a,b,c) {
+    return ((a - (b - 1e8)) * (c + 1e8))/1e11;
+}
+function CalcX3(b,c) {
+    return (1e6 - b)/(1e6 + c);
+}
+function CalcX4(i,j,a,b,c) {
+    return (i/j) * ((a + i) * (b + j) - (a - 1) * (c - 1)) * ((b + c)/(a + c));
+}
+
+function main () {
+    smPrint("You can put here any testing code to help you debug your code...");
+    return 0;
+}

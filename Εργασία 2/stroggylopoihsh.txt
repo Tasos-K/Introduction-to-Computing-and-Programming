@@ -1,0 +1,10 @@
+// C-star - S T A R T   O F   C O D E
+function ceiling (num, dig) {
+    return ceil(num * pow(10, dig))/pow(10, dig);
+}
+
+function main() {
+    smPrint("%\n", ceiling(1234.5678, 1));
+    return 0;
+}
+// C-star - E N D   O F   C O D E

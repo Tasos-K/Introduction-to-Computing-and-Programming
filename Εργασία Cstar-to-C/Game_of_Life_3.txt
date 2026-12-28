@@ -1,0 +1,62 @@
+// smProject - S T A R T   O F   C O D E
+function calcNextGen(rows, cols, next) {
+  if (rows != smgHeight() || cols != smgWidth()) { // Έλεγχος να συμπίπτουν οι διαστάσεις του πίνακα με του πλέγματος.
+    return false;
+  }
+  
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      next[i][j] = nextGen(smgTest(j, i), countNeighbors(j, i)); // Γέμισμα του πίνακα για τη νέα γενιά.
+    }
+  }
+  
+  return true;
+}
+
+function boardInit(rows, cols, next) {
+  if (rows < 1 || cols < 1) { // Έλεγχος εγκυρότητας τιμών των παραμέτρων.
+    return false;
+  }
+  
+  smGrid(cols, rows);
+  
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      if (next[i][j]) { // "Άναμα" κελιού αν επιβίωσε από την προηγούμενη γενιά σε αυτή.
+        smgOn(j, i);
+      }
+    }
+  }
+  
+  return true;
+}
+
+int smMain(int c, smString v[]) {
+  let board[12][20];
+  const theloNaSynexiswStoEpomenoRun = false;
+  smGrid(20,12);
+
+  /*
+   *  ΤΡΟΠΟΣ ΧΡΗΣΗΣ ΑΥΤΟΥ ΤΟΥ MAIN
+   *
+   *  Αρχικά να έχετε το theloNaSynexiswStoEpomenoRun ίσο με false ώστε να μπορέσετε
+   *  να ορίσετε ένα board όπως το θέλετε βάζοντας τις σχετικές εντολές μέσα στο else
+   *  παρακάτω. Πατήστε το Run Main Only για να έρθει το πλέγμα στην επιθυμητή κατάσταση.
+   *
+   *  Ύστερα αλλάξτε το theloNaSynexiswStoEpomenoRun σε true και έτσι κάθε επόμενο πάτημα
+   *  της Run Main Only θα επαναφέρει το grid εκεί που είχε μείνει στο τέλος του προηγούμενου
+   *  Run, οπότε θα υπολογίζεται το επόμενο βήμα.
+   */
+
+  if (theloNaSynexiswStoEpomenoRun) {
+    restoreTheGrid();
+    calcNextGen(12,20, board);
+    boardInit(12,20,board);
+  } else {
+    smgOn(3,4);  smgOn(3,5);  smgOn(3,6);
+    smgOn(8,8);  smgOn(9,8);  smgOn(10,8);
+    smgOn(9,10); smgOn(10,9);
+  }
+  storeTheGrid();
+}
+// smProject - E N D   O F   C O D E

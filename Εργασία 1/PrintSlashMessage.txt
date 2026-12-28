@@ -1,0 +1,9 @@
+function PrintSlashMessage() {
+    smPrint("To symvolo / onomazetai \"slash\"\nTo symbolo \\ onomazetai \"backslash\"");
+    return;
+}
+
+function main () {
+    PrintSlashMessage();
+    return 0;
+}

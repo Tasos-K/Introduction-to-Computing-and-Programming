@@ -1,0 +1,9 @@
+function PrintSuccess(rate) {
+    smPrint("Success rate: % %%\n", rate);
+    return;
+}
+
+function main () {
+    PrintSuccess(1);
+    return 0;
+}

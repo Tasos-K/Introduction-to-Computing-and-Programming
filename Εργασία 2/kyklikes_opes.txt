@@ -1,0 +1,23 @@
+// C-star - S T A R T   O F   C O D E
+function fittingDisks(w, h, c, a) {
+    let horizontal, vertical;
+    
+    horizontal = floor(w/(a + c));
+    vertical = floor(h/(a + c));
+    
+    if (w % (a + c) < a) {
+      --horizontal;
+    }
+    
+    if (h % (a + c) < a) {
+      --vertical;
+    }
+    
+    return horizontal * vertical;
+ }
+ 
+ function main() {
+     smPrint("%\n", fittingDisks(11.0, 11.0, 1.0, 1.0));
+     return 0;
+ }
+ // C-star - E N D   O F   C O D E
